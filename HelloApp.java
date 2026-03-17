@@ -1,37 +1,38 @@
 /**
- * HelloApp.java - A robust Java application that displays a personalized greeting
- * or a default message if no input is provided.
+ * HelloApp.java - A Java application that greets multiple users passed via 
+ * command-line arguments.
  *
- * This is the third step (UC3) in the HelloApp journey. This version addresses
- * the fragility of UC2 by implementing a check for command-line arguments. 
- * If the user provides a name, it is used; otherwise, the program defaults 
- * to "World" to prevent an ArrayIndexOutOfBoundsException.
+ * This is the fourth step (UC4) in the HelloApp journey. This version 
+ * extends the program's capability to handle an arbitrary number of names.
+ * It iterates through the args array to join all provided names into a 
+ * single comma-separated string. If no names are provided, it falls back
+ * to the default "World".
  *
  * @author Veera Raghavan
- * @version 3.0
+ * @version 4.0
  */
 
 /**
  * Key Java Concepts Used:
- * 1. Array Length Property - Using args.length to determine the number of arguments.
- * 2. Conditional Logic (if-else) - Choosing between two paths of execution.
- * 3. Default Values - Providing a fallback to ensure the app remains user-friendly.
+ * 1. Handling Arrays - Processing multiple values stored in the args array.
+ * 2. String.join() - A convenient way to concatenate array elements with a delimiter.
+ * 3. Conditional Assignment - Using logic to decide between user input and defaults.
  */
 
 public class HelloApp {
     public static void main(String[] args) {
-        String name;
+        String finalNames;
 
-        // Step 1: Check if a command-line argument was provided
+        // Step 1: Check if command-line arguments were provided
         if (args.length > 0) {
-            // Step 2: If argument exists, read name from args[0]
-            name = args[0];
+            // Step 2 & 3: Join all names in the array with a comma and a space
+            finalNames = String.join(", ", args);
         } else {
-            // Step 3: If no argument, use the default value "World"
-            name = "World";
+            // Step 4: Use default value if the array is empty
+            finalNames = "World";
         }
 
-        // Step 4: Display the personalized greeting
-        System.out.println("Hello, " + name + "!");
+        // Step 5: Display the single greeting with all names
+        System.out.println("Hello, " + finalNames + "!");
     }
 }
