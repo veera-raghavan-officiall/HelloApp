@@ -1,29 +1,29 @@
 /**
- * HelloApp.java - A simple Java application that Displays "Hello, World!" to
- * the console.
+ * HelloApp.java - A Java application that displays a personalized greeting
+ * using a command-line argument.
  *
- * This is the first step in the HelloApp journey, where we start with a basic
- * "Hello, World!" program. The application consists of a single class with a
- * main method that serves as the entry point for the program. The main method
- * uses the System.out.println() function to print the message "Hello, World!"
- * to the console. This application demonstrates fundamental Java concepts such
- * as class declaration, the main method, and standard output.
+ * This is the second step (UC2) in the HelloApp journey. The application 
+ * enhances the static greeting from UC1 by accepting a user's name as a 
+ * command-line argument. It reads the first element of the String array 
+ * parameter (args[0]) and incorporates it into the output message.
  *
  * @author Veera Raghavan
- * @version 1.0
+ * @version 2.0
  */
 
 /**
  * Key Java Concepts Used:
- * 1. Class Declaration - Defines a blueprint for objects
- * 2. Main Method - Entry point for program execution
- * 3. Static Keyword - Method belongs to the class, not instances
- * 4. String Argument Array - Command-line arguments parameter
- * 5. System.out.println() - Standard output stream for printing
+ * 1. Command-Line Arguments - Passing data to the program at startup.
+ * 2. Array Indexing - Accessing the first element (args[0]) of the argument array.
+ * 3. String Concatenation - Joining strings and variables using the '+' operator.
  */
 
 public class HelloApp {
     public static void main(String[] args) {
-        System.out.println("Hello World");
+        // Step 1: Read the name from the args[0] parameter
+        String name = args[0];
+
+        // Step 2: Display personalized greeting to the console
+        System.out.println("Hello, " + name + "!");
     }
 }
