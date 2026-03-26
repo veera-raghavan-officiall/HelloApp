@@ -1,45 +1,51 @@
 /**
- * HelloApp.java - A Java application that greets multiple users and uses
- * the substring method to handle string formatting.
+ * HelloApp.java - An interactive Java application that accepts multiple 
+ * names from the console until the user types 'exit'.
  *
- * This is the sixth step (UC6) in the HelloApp journey. This version builds
- * on the enhanced for loop but changes the delimiter strategy. It appends
- * a comma and space to every name and then removes the final trailing
- * delimiter using the substring() method before printing.
+ * This is the seventh step (UC7) in the HelloApp journey. This version 
+ * uses the Scanner class to read user input dynamically. It collects 
+ * names in a loop and joins them into a single greeting.
  *
  * @author Veera Raghavan
- * @version 6.0
+ * @version 7.0
  */
 
-/**
- * Key Java Concepts Used:
- * 1. StringBuilder - Used to accumulate names and delimiters efficiently.
- * 2. Enhanced For Loop - Iterates through all command-line arguments.
- * 3. substring() Method - Removes the final ", " by calculating the correct length.
- */
+import java.util.Scanner;
 
 public class HelloApp {
     public static void main(String[] args) {
-        String greeting;
+        // Create a Scanner object to read from standard input (keyboard)
+        Scanner input = new Scanner(System.in);
+        StringBuilder namesBuilder = new StringBuilder();
 
-        if (args.length > 0) {
-            StringBuilder namesBuilder = new StringBuilder();
+        System.out.println("Enter names to greet (type 'exit' to finish):");
 
-            // Step 5: Append each name followed by a comma and space
-            for (String name : args) {
-                namesBuilder.append(name).append(", ");
+        while (true) {
+            System.out.print("Enter Name: ");
+            String name = input.nextLine().trim();
+
+            // Check if user wants to stop
+            if (name.equalsIgnoreCase("exit")) {
+                break;
             }
 
-            // Step 6: Use substring() to remove the trailing comma and space (last 2 chars)
-            // namesBuilder.length() - 2 removes the last ", "
-            String names = namesBuilder.substring(0, namesBuilder.length() - 2);
-            greeting = "Hello, " + names + "!";
-        } else {
-            // Step 3: Default value if no arguments provided
-            greeting = "Hello, World!";
+            // Append name if it's not empty
+            if (!name.isEmpty()) {
+                if (namesBuilder.length() > 0) {
+                    namesBuilder.append(", ");
+                }
+                namesBuilder.append(name);
+            }
         }
 
-        // Step 7: Print the final greeting
-        System.out.println(greeting);
+        // Final Greeting Logic
+        String finalOutput = namesBuilder.length() > 0 
+                             ? namesBuilder.toString() 
+                             : "World";
+
+        System.out.println("\nHello, " + finalOutput + "!");
+
+        // Close the scanner resource
+        input.close();
     }
 }
